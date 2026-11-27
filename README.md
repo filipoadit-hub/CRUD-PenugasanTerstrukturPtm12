@@ -21,6 +21,30 @@ Laravel is a web application framework with expressive, elegant syntax. We belie
 
 Laravel is accessible, powerful, and provides tools required for large, robust applications.
 
+## REST API Mahasiswa
+
+API CRUD mahasiswa tersedia di `/api/mahasiswa`:
+
+| Metode | Endpoint | Kegunaan |
+| --- | --- | --- |
+| GET | `/api/mahasiswa` | Melihat semua mahasiswa |
+| GET | `/api/mahasiswa/{id}` | Melihat detail mahasiswa |
+| POST | `/api/mahasiswa` | Menambah mahasiswa |
+| PUT/PATCH | `/api/mahasiswa/{id}` | Memperbarui semua/sebagian data |
+| DELETE | `/api/mahasiswa/{id}` | Menghapus mahasiswa |
+
+Data mahasiswa berisi `nim`, `nama`, `prodi`, dan `angkatan`. Jalankan migrasi dengan
+`php artisan migrate`, kemudian jalankan server dengan `php artisan serve`. Koleksi
+Postman siap impor tersedia di `postman/Mahasiswa-REST-API.postman_collection.json`.
+Atur `baseUrl` bila alamat server berbeda, lalu jalankan request berurutan dengan
+Collection Runner. POST membuat NIM unik dan menyimpan `mahasiswaId` untuk request
+berikutnya.
+
+Tampilan CRUD tersedia di `/mahasiswa` setelah login. Halaman akan memeriksa
+`GET /api/mahasiswa` sebelum mengaktifkan formulir; jika API gagal atau responsnya
+tidak sesuai, operasi CRUD tidak dapat dimulai dan pesan kesalahan ditampilkan.
+Verifikasi API dengan `php artisan test tests/Feature/MahasiswaApiTest.php`.
+
 ## Learning Laravel
 
 Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.

@@ -1,0 +1,217 @@
+{
+  "info": {
+    "_postman_id": "43056151-88fb-4b79-9f35-2c16513b57fd",
+    "name": "Laravel REST API - Mahasiswa",
+    "description": "Uji endpoint CRUD mahasiswa. Jalankan request secara berurutan menggunakan Collection Runner.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "mahasiswaId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "POST - Tambah mahasiswa",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "pm.collectionVariables.set('nim', 'NIM' + Date.now());"
+            ],
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 201 Created', function () { pm.response.to.have.status(201); });",
+              "pm.collectionVariables.set('mahasiswaId', pm.response.json().id);"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nim\": \"{{nim}}\",\n  \"nama\": \"Ayu Lestari\",\n  \"prodi\": \"Teknik Informatika\",\n  \"angkatan\": 2026\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/mahasiswa"
+      }
+    },
+    {
+      "name": "GET - Daftar mahasiswa",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200 OK', function () { pm.response.to.have.status(200); });",
+              "pm.test('Daftar berisi data mahasiswa', function () { pm.expect(pm.response.json().length).to.be.above(0); });"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/mahasiswa"
+      }
+    },
+    {
+      "name": "GET - Detail mahasiswa",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200 OK', function () { pm.response.to.have.status(200); });",
+              "pm.test('ID sesuai data yang dibuat', function () { pm.expect(String(pm.response.json().id)).to.eql(pm.collectionVariables.get('mahasiswaId')); });"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/mahasiswa/{{mahasiswaId}}"
+      }
+    },
+    {
+      "name": "PUT - Perbarui data mahasiswa",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200 OK', function () { pm.response.to.have.status(200); });",
+              "pm.test('Nama berhasil diperbarui', function () { pm.expect(pm.response.json().nama).to.eql('Ayu Lestari Putri'); });"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nim\": \"{{nim}}\",\n  \"nama\": \"Ayu Lestari Putri\",\n  \"prodi\": \"Teknik Informatika\",\n  \"angkatan\": 2026\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/mahasiswa/{{mahasiswaId}}"
+      }
+    },
+    {
+      "name": "PATCH - Ubah sebagian data",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200 OK', function () { pm.response.to.have.status(200); });",
+              "pm.test('Program studi berhasil diubah', function () { pm.expect(pm.response.json().prodi).to.eql('Sistem Informasi'); });"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"prodi\": \"Sistem Informasi\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/mahasiswa/{{mahasiswaId}}"
+      }
+    },
+    {
+      "name": "DELETE - Hapus mahasiswa",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 204 No Content', function () { pm.response.to.have.status(204); });"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/mahasiswa/{{mahasiswaId}}"
+      }
+    }
+  ]
+}

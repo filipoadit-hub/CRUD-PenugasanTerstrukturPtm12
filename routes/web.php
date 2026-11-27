@@ -10,6 +10,8 @@ Auth::routes();
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 Route::middleware(['auth'])->group(function () {
+    Route::view('/mahasiswa', 'mahasiswa.index')->name('mahasiswa.page');
+
     Route::get('/laporan/anggota', [App\Http\Controllers\LaporanController::class, 'anggota'])
         ->name('laporan.anggota');
     Route::get('/laporan/transaksi', [App\Http\Controllers\LaporanController::class, 'transaksi'])

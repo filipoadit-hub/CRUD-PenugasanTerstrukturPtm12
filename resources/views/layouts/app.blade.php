@@ -32,6 +32,9 @@
                     <ul class="navbar-nav me-auto">
                         @auth
                             <li class="nav-item">
+                                <a class="nav-link" href="{{ route('mahasiswa.page') }}">Mahasiswa</a>
+                            </li>
+                            <li class="nav-item">
                                 <a class="nav-link" href="{{ route('anggota.index') }}">Anggota</a>
                             </li>
                             <li class="nav-item">
